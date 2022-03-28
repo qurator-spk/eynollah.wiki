@@ -85,3 +85,9 @@ Here are the difference in elements detected depending on the `--full-layout`/`-
 | marginals                | x               | x                  |
 | marginals / text line    | x               | x                  |
 | image region             | x               | x                  |
+
+### Use as OCR-D processor
+
+Eynollah ships with a CLI interface to be used as [OCR-D](https://ocr-d.de) processor. In this case, the source image file group should be used as input:
+
+`ocrd-eynollah-segment -I OCR-D-IMG -O SEG-LINE -P models`
