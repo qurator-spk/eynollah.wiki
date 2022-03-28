@@ -1,4 +1,6 @@
-Eynollah can currently be used to detect the following layout classes/elements:
+# Documentation
+
+Eynollah can currently be used to detect the following region types/elements:
 * [Border](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_BorderType.html)
 * [Textregion](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_TextRegionType.html)
 * [Textline](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_TextLineType.html)
@@ -9,7 +11,9 @@ Eynollah can currently be used to detect the following layout classes/elements:
  
 In addition, the tool can detect the [ReadingOrder](https://ocr-d.de/en/gt-guidelines/trans/lyLeserichtung.html) of regions. The final goal is to feed the output to an OCR model. 
 
-The tool uses a combination of various models and heuristics (see flowchart below for the different stages and how they interact):
+## Method description
+
+Eynollah uses a combination of various models and heuristics (see flowchart below for the different stages and how they interact):
 * [Border detection](https://github.com/qurator-spk/eynollah#border-detection)
 * [Layout detection](https://github.com/qurator-spk/eynollah#layout-detection)
 * [Textline detection](https://github.com/qurator-spk/eynollah#textline-detection)
@@ -45,22 +49,11 @@ Some heuristic methods are also employed to further improve the model prediction
 * After deskewing, a calculation of the pixel distribution on the X-axis allows the separation of textlines (foreground) and background pixels.
 * Finally, using the derived coordinates, bounding boxes are determined for each textline.
 
-### `--full-layout` vs `--no-full-layout`
+## Models
 
-Here are the difference in elements detected depending on the `--full-layout`/`--no-full-layout` command line flags:
+TODO
 
-|                          | `--full-layout` | `--no-full-layout` |
-| ---                      | ---             | ---                |
-| reading order            | x               | x                  |
-| header regions           | x               | -                  |
-| text regions             | x               | x                  |
-| text regions / text line | x               | x                  |
-| drop-capitals            | x               | -                  |
-| marginals                | x               | x                  |
-| marginals / text line    | x               | x                  |
-| image region             | x               | x                  |
-
-### How to use
+## How to use
 
 First, this model makes use of up to 9 trained models which are responsible for different operations like size detection, column classification, image enhancement, page extraction, main layout detection, full layout detection and textline detection.That does not mean that all 9 models are always required for every document. Based on the document characteristics and parameters specified, different scenarios can be applied.
 
@@ -77,3 +70,18 @@ First, this model makes use of up to 9 trained models which are responsible for 
 * To crop and save image regions inside the document, set the parameter `-si` (**s**ave **i**mages) to true and provide a directory path to store the extracted images.
 
 * This tool is actively being developed. If problems occur, or the performance does not meet your expectations, we welcome your feedback via [issues](https://github.com/qurator-spk/eynollah/issues).
+
+### `--full-layout` vs `--no-full-layout`
+
+Here are the difference in elements detected depending on the `--full-layout`/`--no-full-layout` command line flags:
+
+|                          | `--full-layout` | `--no-full-layout` |
+| ---                      | ---             | ---                |
+| reading order            | x               | x                  |
+| header regions           | x               | -                  |
+| text regions             | x               | x                  |
+| text regions / text line | x               | x                  |
+| drop-capitals            | x               | -                  |
+| marginals                | x               | x                  |
+| marginals / text line    | x               | x                  |
+| image region             | x               | x                  |
