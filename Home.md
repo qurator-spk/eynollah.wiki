@@ -91,3 +91,5 @@ Here are the difference in elements detected depending on the `--full-layout`/`-
 Eynollah ships with a CLI interface to be used as [OCR-D](https://ocr-d.de) processor. In this case, the source image file group with (preferably) RGB images should be used as input (the image provided by `@imageFilename` is passed on directly):
 
 `ocrd-eynollah-segment -I OCR-D-IMG -O SEG-LINE -P models`
+
+## Examples
