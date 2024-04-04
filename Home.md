@@ -1,27 +1,29 @@
 # Documentation
 
 Eynollah can currently be used to detect the following region types/elements:
+* Background
 * [Border](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_BorderType.html)
 * [Textregion](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_TextRegionType.html)
 * [Textline](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_TextLineType.html)
+* [Header](https://ocr-d.de/en/gt-guidelines/trans/lyUeberschrift.html)
 * [Image](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_ImageRegionType.html)
 * [Separator](https://ocr-d.de/en/gt-guidelines/pagexml/pagecontent_xsd_Complex_Type_pc_SeparatorRegionType.html)
 * [Marginalia](https://ocr-d.de/en/gt-guidelines/trans/lyMarginalie.html)
 * [Initial (Drop Capital)](https://ocr-d.de/en/gt-guidelines/trans/lyInitiale.html)
+* [Table](https://ocr-d.de/en/gt-guidelines/trans/lyTabellen.html)
  
-In addition, the tool can detect the [ReadingOrder](https://ocr-d.de/en/gt-guidelines/trans/lyLeserichtung.html) of regions. The final goal is to feed the output to an OCR model. 
+In addition, the tool can detect the [ReadingOrder](https://ocr-d.de/en/gt-guidelines/trans/lyLeserichtung.html) of text regions, both from left-to-right or from right-to-left. The final goal is to feed the output to an OCR model. 
 
 ## Method description
 
-Eynollah uses a combination of various models and heuristics (see flowchart below for the different stages and how they interact):
+Eynollah is based on pixelwise segmentation using a combination of a ResNet50 encoder with various U-Net decoders.
+It uses a combination of multiple models and heuristics (see the flowchart below for the different stages and how they interact):
 * [Border detection](https://github.com/qurator-spk/eynollah#border-detection)
 * [Layout detection](https://github.com/qurator-spk/eynollah#layout-detection)
 * [Textline detection](https://github.com/qurator-spk/eynollah#textline-detection)
 * [Image enhancement](https://github.com/qurator-spk/eynollah#Image_enhancement)
 * [Scale classification](https://github.com/qurator-spk/eynollah#Scale_classification)
 * [Heuristic methods](https://https://github.com/qurator-spk/eynollah#heuristic-methods)
-
-The first three stages are based on [pixel-wise segmentation](https://github.com/qurator-spk/sbb_pixelwise_segmentation).
 
 ![](https://user-images.githubusercontent.com/952378/100619946-1936f680-331e-11eb-9297-6e8b4cab3c16.png)
 
